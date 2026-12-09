@@ -1,0 +1,10 @@
+settings.json
+settings.json.tmp
+.focus.lock
+.venv/
+.uv-cache/
+.uv-python/
+.focus-test-deps/
+__pycache__/
+build/
+dist/
