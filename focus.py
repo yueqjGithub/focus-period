@@ -32,7 +32,7 @@ elif MAC:
 else:
     DATA_DIR = Path(os.environ.get("XDG_DATA_HOME", Path.home() / ".local/share")) / "FocusPeriod"
 SETTINGS = DATA_DIR / "settings.json"
-MINUTES = range(1, 1441)
+MIN_MINUTES, MAX_MINUTES = 15, 1440
 LEAGUE_PROGRAMS = (
     "WeGameLauncher/launcher.exe",
     "LeagueClient/LeagueClient.exe",
@@ -230,8 +230,9 @@ def load_settings():
     try:
         data = json.loads(SETTINGS.read_text(encoding="utf-8-sig"))
         minutes, apps = data["Minutes"], data["Apps"]
-        if type(minutes) is not int or minutes not in MINUTES or not isinstance(apps, list):
+        if type(minutes) is not int or not isinstance(apps, list):
             raise ValueError("invalid settings")
+        minutes = min(MAX_MINUTES, max(MIN_MINUTES, minutes))
         return minutes, [path for path in apps if isinstance(path, str) and Path(path).is_absolute()]
     except FileNotFoundError:
         return 25, []
@@ -321,7 +322,8 @@ class FocusApp:
         controls = tk.Frame(body, bg=BG, pady=14)
         controls.pack(fill="x")
         tk.Label(controls, text="专注分钟", bg=BG).pack(side="left")
-        tk.Spinbox(controls, from_=1, to=1440, width=6, textvariable=self.minutes).pack(side="left", padx=8)
+        tk.Spinbox(controls, from_=MIN_MINUTES, to=MAX_MINUTES, width=6,
+                   textvariable=self.minutes).pack(side="left", padx=8)
         tk.Button(controls, text="开始专注", command=self.begin, bg=ACCENT).pack(side="left", padx=8)
         tk.Checkbutton(controls, text="登录时启动", variable=self.startup,
                        command=self.toggle_startup, bg=BG).pack(side="right")
@@ -370,8 +372,8 @@ class FocusApp:
             minutes = int(self.minutes.get())
         except ValueError:
             minutes = 0
-        if minutes not in MINUTES:
-            raise ValueError("请输入 1 到 1440 之间的整数分钟。")
+        if not MIN_MINUTES <= minutes <= MAX_MINUTES:
+            raise ValueError(f"请输入 {MIN_MINUTES} 到 {MAX_MINUTES} 之间的整数分钟。")
         return minutes
 
     def toggle_startup(self):
