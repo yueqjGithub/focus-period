@@ -1,10 +1,12 @@
 # 专注时段
 
-专注计时助手，面向 Windows 10、Windows 11 和 macOS。使用 Python、Tk 和 uv。
+> **下载 [Release](https://github.com/yueqjGithub/focus-period/releases/latest) 里的 ZIP，解压就能用，无需安装 Python 或 uv。只有从源码运行时才需要 Python 和 uv，uv 可以自动准备 Python。**
 
-## 下载和启动
+专注计时助手，面向 Windows 10、Windows 11 和 macOS。
 
-在 GitHub 仓库的 [Releases](../../releases) 页面展开 **Assets**，按系统下载对应 ZIP。使用发布包无需安装 Python 或 uv。
+## 下载发行版
+
+在 Release 页面展开 **Assets**，按系统下载下表中的 ZIP。
 
 | 系统 | 下载文件 | 解压后 |
 | --- | --- | --- |
@@ -14,7 +16,7 @@
 
 发布包没有做 Windows 代码签名或 macOS 公证，系统首次打开时可能提示确认。每个 Release 会提供 `SHA256SUMS.txt`。
 
-### 从源码启动
+## 从源码运行
 
 - **Windows**：安装 uv 后双击 `Start.cmd`。从旧版升级时，先退出旧版窗口。
 - **macOS**：安装 uv 后，在终端进入项目目录，执行 `uv run --python 3.13 python focus.py`。Intel Mac 使用带 Tcl/Tk 8.6 的 Python；如果所选 Python 缺少 Tk，可用 `python -m tkinter` 检查。
